@@ -1,5 +1,5 @@
 import { renderMathML } from "mmtypst";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, Show } from "solid-js";
 
 import styles from "./Playground.module.css";
 
@@ -46,22 +46,33 @@ export function Playground() {
           {examples[0].source}
         </textarea>
         <div class={styles.examples}>
-          <For each={examples}>
-            {(example) => {
-              const isActive = () => source() === example.source;
-
-              return (
-                <button
-                  type="button"
-                  class={styles.exampleButton}
-                  aria-pressed={isActive() ? "true" : "false"}
-                  onClick={() => setSource(example.source)}
-                >
-                  {example.name}
-                </button>
-              );
-            }}
-          </For>
+          {/* Buttons are written out statically: with @astrojs/solid-js v8
+              hydration, click handlers on buttons rendered through <For>,
+              map, or a child component never attach (verified 2026-12-14). */}
+          <button
+            type="button"
+            class={styles.exampleButton}
+            aria-pressed={source() === examples[0].source ? "true" : "false"}
+            onClick={() => setSource(examples[0].source)}
+          >
+            {examples[0].name}
+          </button>
+          <button
+            type="button"
+            class={styles.exampleButton}
+            aria-pressed={source() === examples[1].source ? "true" : "false"}
+            onClick={() => setSource(examples[1].source)}
+          >
+            {examples[1].name}
+          </button>
+          <button
+            type="button"
+            class={styles.exampleButton}
+            aria-pressed={source() === examples[2].source ? "true" : "false"}
+            onClick={() => setSource(examples[2].source)}
+          >
+            {examples[2].name}
+          </button>
         </div>
       </div>
       <div class={styles.preview}>
