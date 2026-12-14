@@ -25,6 +25,7 @@ catalog:
   vite-plus: 1.10.0
   cf: 1.1.0
   "@cloudflare/vite-plugin": 2.0.3
+  playwright: ^1.66.0
 overrides:
   vite@*: "catalog:"
 allowBuilds:

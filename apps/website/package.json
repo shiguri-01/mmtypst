@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build && vp build",
     "preview": "astro preview",
+    "test": "node scripts/smoke.mjs",
     "deploy": "vp run build && cf deploy --prebuilt"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "@types/node": "catalog:",
     "astro": "catalog:",
     "cf": "catalog:",
+    "playwright": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
