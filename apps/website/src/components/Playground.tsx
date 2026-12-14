@@ -76,10 +76,13 @@ export function Playground() {
         </div>
       </div>
       <div class={styles.preview}>
-        <Show when={!result().error} fallback={<div class={styles.error}>{result().error}</div>}>
-          {/* oxlint-disable-next-line solid/no-innerhtml -- renderMathML returns escaped MathML markup. */}
-          <div class={styles.math} innerHTML={result().mathml} />
+        <Show when={result().error}>
+          <div class={styles.error}>{result().error}</div>
         </Show>
+        {/* innerHTML stays outside <Show>: inside it, the preview does not
+            update after hydration with @astrojs/solid-js v8 (2026-12-14). */}
+        {/* oxlint-disable-next-line solid/no-innerhtml -- renderMathML returns escaped MathML markup. */}
+        <div class={styles.math} innerHTML={result().error ? "" : result().mathml} />
       </div>
     </div>
   );
