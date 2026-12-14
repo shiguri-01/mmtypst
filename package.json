@@ -9,6 +9,7 @@
     "prepare": "vp config"
   },
   "devDependencies": {
+    "eslint-plugin-solid": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },

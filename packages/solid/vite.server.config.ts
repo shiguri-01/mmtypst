@@ -1,8 +1,8 @@
-import viteSolid from "vite-plugin-solid";
+import solidVite from "@solidjs/vite-plugin";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  plugins: [viteSolid({ hot: false, ssr: true })],
+  plugins: [solidVite({ refresh: false, ssr: true })],
   test: {
     include: ["tests/server.test.tsx"],
     environment: "node",

@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { renderMathMLBody } from "mmtypst";
 import type { RenderMathMLBodyOptions } from "mmtypst";
-import { createMemo, splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { createMemo, omit } from "solid-js";
 
 export interface MathProps
   extends
@@ -16,21 +16,23 @@ export interface MathProps
 
 /** Renders a Typst math expression as a native MathML element. */
 export function Math(props: MathProps): JSX.Element {
-  const [options, mathProps] = splitProps(props, ["source", "display", "throwOnError", "symbols"]);
+  const mathProps = omit(props, "source", "display", "throwOnError", "symbols");
   const body = createMemo(() =>
-    renderMathMLBody(options.source, {
-      display: options.display,
-      throwOnError: options.throwOnError,
-      symbols: options.symbols,
+    renderMathMLBody(props.source, {
+      display: props.display,
+      throwOnError: props.throwOnError,
+      symbols: props.symbols,
     }),
   );
 
+  /* oxlint-disable solid/no-innerhtml -- renderMathMLBody returns escaped MathML markup. */
   return (
     <math
       {...mathProps}
       xmlns="http://www.w3.org/1998/Math/MathML"
-      display={options.display ?? "inline"}
+      display={props.display ?? "inline"}
       innerHTML={body()}
     />
   );
+  /* oxlint-enable solid/no-innerhtml */
 }
