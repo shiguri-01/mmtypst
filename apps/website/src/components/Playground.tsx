@@ -1,5 +1,5 @@
 import { renderMathML } from "mmtypst";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 
 import styles from "./Playground.module.css";
 
@@ -42,47 +42,31 @@ export function Playground() {
           autocapitalize="off"
           autocorrect="off"
           class={styles.textarea}
-        >
-          {examples[0].source}
-        </textarea>
+        />
         <div class={styles.examples}>
-          {/* Buttons are written out statically: with @astrojs/solid-js v8
-              hydration, click handlers on buttons rendered through <For>,
-              map, or a child component never attach (verified 2026-12-14). */}
-          <button
-            type="button"
-            class={styles.exampleButton}
-            aria-pressed={source() === examples[0].source ? "true" : "false"}
-            onClick={() => setSource(examples[0].source)}
-          >
-            {examples[0].name}
-          </button>
-          <button
-            type="button"
-            class={styles.exampleButton}
-            aria-pressed={source() === examples[1].source ? "true" : "false"}
-            onClick={() => setSource(examples[1].source)}
-          >
-            {examples[1].name}
-          </button>
-          <button
-            type="button"
-            class={styles.exampleButton}
-            aria-pressed={source() === examples[2].source ? "true" : "false"}
-            onClick={() => setSource(examples[2].source)}
-          >
-            {examples[2].name}
-          </button>
+          <For each={examples}>
+            {(example) => {
+              const isActive = () => source() === example.source;
+
+              return (
+                <button
+                  type="button"
+                  class={styles.exampleButton}
+                  aria-pressed={isActive() ? "true" : "false"}
+                  onClick={() => setSource(example.source)}
+                >
+                  {example.name}
+                </button>
+              );
+            }}
+          </For>
         </div>
       </div>
       <div class={styles.preview}>
-        <Show when={result().error}>
-          <div class={styles.error}>{result().error}</div>
+        <Show when={!result().error} fallback={<div class={styles.error}>{result().error}</div>}>
+          {/* oxlint-disable-next-line solid/no-innerhtml -- renderMathML returns escaped MathML markup. */}
+          <div class={styles.math} innerHTML={result().mathml} />
         </Show>
-        {/* innerHTML stays outside <Show>: inside it, the preview does not
-            update after hydration with @astrojs/solid-js v8 (2026-12-14). */}
-        {/* oxlint-disable-next-line solid/no-innerhtml -- renderMathML returns escaped MathML markup. */}
-        <div class={styles.math} innerHTML={result().error ? "" : result().mathml} />
       </div>
     </div>
   );
