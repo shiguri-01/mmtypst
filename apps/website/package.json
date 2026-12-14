@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build && vp build",
     "preview": "astro preview",
-    "test": "node scripts/smoke.mjs",
+    "test": "vpx scripts/smoke.ts",
     "deploy": "vp run build && cf deploy --prebuilt"
   },
   "dependencies": {

@@ -27,7 +27,7 @@ const build = spawnSync(process.execPath, [astroBin, "build", "--mode", "develop
 });
 if (build.status !== 0) process.exit(build.status ?? 1);
 
-const mimeTypes = {
+const mimeTypes: Record<string, string> = {
   ".css": "text/css",
   ".html": "text/html",
   ".js": "text/javascript",
@@ -37,7 +37,7 @@ const mimeTypes = {
 };
 
 const server = createServer(async (req, res) => {
-  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  const pathname = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
   const file = join(dist, normalize(pathname === "/" ? "index.html" : pathname));
   try {
     const body = await readFile(file);
@@ -48,10 +48,12 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const { port } = server.address();
+await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+const address = server.address();
+if (!address || typeof address === "string") throw new Error("smoke server did not start");
+const { port } = address;
 
-const problems = [];
+const problems: string[] = [];
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
