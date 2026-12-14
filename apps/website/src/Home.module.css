@@ -1,7 +1,7 @@
 .page {
   position: relative;
   container-type: inline-size;
-  inline-size: min(calc(100% - var(--space-4)*2), 56rem);
+  inline-size: min(calc(100% - var(--space-4) * 2), 56rem);
   margin-inline: auto;
   margin-block-end: var(--space-4);
 }
