@@ -38,7 +38,7 @@ export function Playground() {
           value={source()}
           onInput={(e) => setSource(e.currentTarget.value)}
           aria-label="Typst expression"
-          spellcheck={false}
+          spellcheck="false"
           autocapitalize="off"
           autocorrect="off"
           class={styles.textarea}
@@ -54,7 +54,7 @@ export function Playground() {
                 <button
                   type="button"
                   class={styles.exampleButton}
-                  aria-pressed={isActive()}
+                  aria-pressed={isActive() ? "true" : "false"}
                   onClick={() => setSource(example.source)}
                 >
                   {example.name}
@@ -66,6 +66,7 @@ export function Playground() {
       </div>
       <div class={styles.preview}>
         <Show when={!result().error} fallback={<div class={styles.error}>{result().error}</div>}>
+          {/* oxlint-disable-next-line solid/no-innerhtml -- renderMathML returns escaped MathML markup. */}
           <div class={styles.math} innerHTML={result().mathml} />
         </Show>
       </div>

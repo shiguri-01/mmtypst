@@ -9,7 +9,7 @@ Render Typst math expressions as native MathML in Solid. This package uses
 npm install @mmtypst/solid
 ```
 
-Solid 1.9 or later is required as a peer dependency.
+Solid 2 (`solid-js` and `@solidjs/web`) is required as a peer dependency.
 
 ## Usage
 

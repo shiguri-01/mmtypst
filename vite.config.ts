@@ -1,3 +1,4 @@
+import solidEslint from "eslint-plugin-solid/configs/v2";
 import { defineConfig } from "vite-plus";
 
 import { generatedFixtures } from "./packages/mmtypst/vite.config.ts";
@@ -14,8 +15,9 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: ignoredFixtures,
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }, "eslint-plugin-solid"],
+    settings: solidEslint.settings,
+    rules: { "vite-plus/prefer-vite-plus-imports": "error", ...solidEslint.rules },
     options: { typeAware: true, typeCheck: true },
   },
   run: {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { renderToString } from "solid-js/web";
+import { renderToString } from "@solidjs/web";
 import { describe, test } from "vite-plus/test";
 
 import { Math } from "../src/index.tsx";
