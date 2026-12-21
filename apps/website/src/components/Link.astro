@@ -16,4 +16,6 @@ const className = `${styles.link} ${isExternal ? styles.external : ""}`;
   href={href}
   target={target}
   rel={target === "_blank" ? "noopener noreferrer" : undefined}
-><slot /></a>
+>
+  <slot />
+</a>

@@ -17,5 +17,7 @@ const { id, number } = Astro.props;
     role="doc-noteref"
     aria-label={`Note ${number}`}
     style={`anchor-name: --footnote-ref-${id}`}
-  >[{number}]</a>
+  >
+    [{number}]
+  </a>
 </sup>
