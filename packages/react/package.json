@@ -45,7 +45,7 @@
     "mmtypst": "workspace:~"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "bumpp": "^12.3.0",
     "react": "^19.3.1",
