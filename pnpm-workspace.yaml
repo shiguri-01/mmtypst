@@ -17,7 +17,7 @@ catalog:
   "@types/node": ^24.19.5
   eslint-plugin-solid: ^0.20.1
   jsdom: ^31.2.0
-  astro: ^7.5.1
+  astro: ^7.5.2
   solid-js: ^2.0.5
   typescript: ^7.0.2
   unplugin-solid: ^3.0.0
@@ -25,7 +25,7 @@ catalog:
   vite-plus: 1.10.0
   cf: 1.1.0
   "@cloudflare/vite-plugin": 2.0.3
-  playwright: ^1.66.0
+  playwright: ^1.66.1
 overrides:
   vite@*: "catalog:"
 allowBuilds:
