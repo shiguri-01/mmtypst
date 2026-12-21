@@ -57,7 +57,7 @@
     "bumpp": "^12.3.0",
     "jsdom": "catalog:",
     "solid-js": "catalog:",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "unplugin-solid": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
