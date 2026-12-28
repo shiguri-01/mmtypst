@@ -13,18 +13,18 @@ catalog:
   "@react-spectrum/s2": ^1.8.2
   "@solidjs/testing-library": 1.0.0-rc.2
   "@solidjs/vite-plugin": ^3.0.1
-  "@solidjs/web": ^2.0.5
+  "@solidjs/web": ^2.0.6
   "@types/node": ^26.6.12
   eslint-plugin-solid: ^0.20.1
   jsdom: ^31.3.0
-  astro: ^7.5.2
-  solid-js: ^2.0.5
+  astro: ^7.5.3
+  solid-js: ^2.0.6
   typescript: ^7.1.2
   unplugin-solid: ^3.0.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
   vite-plus: 1.11.0
   cf: 1.1.0
-  "@cloudflare/vite-plugin": 2.2.0
+  "@cloudflare/vite-plugin": 2.2.3
   playwright: ^1.66.1
 overrides:
   vite@*: "catalog:"
