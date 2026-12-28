@@ -21,7 +21,7 @@ catalog:
   solid-js: ^2.0.6
   typescript: ^7.1.2
   unplugin-solid: ^3.0.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
   cf: 1.4.0
   "@cloudflare/vite-plugin": 2.2.3
